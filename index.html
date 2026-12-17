@@ -57,26 +57,34 @@
   .top .actions { display: flex; gap: 8px; }
   .top .btn { padding: 11px 18px; font-size: 11px; }
 
-  /* Hero */
-  .hero { position: relative; overflow: hidden; padding: 96px 0 104px;
-    background: radial-gradient(60% 70% at 78% 40%, rgba(200,205,212,.16), transparent 70%), radial-gradient(40% 50% at 10% 100%, rgba(255,255,255,.05), transparent 70%), var(--bg); }
-  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  /* Hero (pessoa recortada na frente da forma cromada, foto de fundo e faixa inclinada) */
+  .hero { position: relative; overflow: hidden; padding: 64px 0 0; min-height: clamp(640px, calc(100vh - 74px), 860px); display: flex;
+    background: linear-gradient(90deg, rgba(8,8,8,.96) 0%, rgba(8,8,8,.8) 38%, rgba(8,8,8,.3) 72%, rgba(8,8,8,.55) 100%),
+      linear-gradient(0deg, rgba(8,8,8,.95) 0%, transparent 40%), url("midia/hero-fundo.jpg") center / cover no-repeat, var(--bg); }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; width: 100%; }
+  .hero-txt { align-self: center; padding-bottom: 150px; }
   .kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin-bottom: 26px; }
   .kicker::before { content: ""; width: 36px; height: 1px; background: currentColor; }
-  .hero p { margin-top: 26px; max-width: 520px; font-size: 18px; }
-  .portrait { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 3 / 4; background: #151515; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
-  .portrait::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255,255,255,.14); pointer-events: none; }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; }
-  .signature { position: absolute; left: 20px; bottom: 20px; right: 20px; padding: 16px 20px; border-radius: 16px; background: rgba(8,8,8,.6); backdrop-filter: blur(10px); border: 1px solid var(--line); }
-  .signature b { font-family: var(--serif); font-weight: 600; letter-spacing: .06em; display: flex; align-items: center; gap: 8px; }
-  .signature span { font-size: 12px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+  .hero p { margin-top: 22px; max-width: 500px; font-size: 18px; color: #B9BDC3; }
+  .checks { list-style: none; margin-top: 24px; display: grid; gap: 12px; }
+  .checks li { position: relative; padding-left: 32px; font-size: 16px; color: #E3E5E8; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--chrome); }
+  .checks li::after { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .figure { position: relative; align-self: end; height: clamp(500px, calc(100vh - 140px), 760px); }
+  .figure::before { content: ""; position: absolute; left: 50%; bottom: 10%; width: 90%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(220,225,232,.28), transparent 65%); }
+  .hero h1 { font-size: clamp(34px, 4.3vw, 58px); }
+  .shape { position: absolute; left: 50%; bottom: 7%; width: 128%; max-width: 760px; transform: translateX(-50%); filter: drop-shadow(0 0 26px rgba(225,230,236,.35)); }
+  .person { position: absolute; left: 50%; bottom: 0; height: 93%; width: auto; max-width: none; transform: translateX(-50%); z-index: 1; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+  .chip { position: absolute; left: 0; bottom: 170px; z-index: 2; padding: 12px 16px; border-radius: 14px; background: rgba(8,8,8,.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.14); }
+  .chip b { font-family: var(--serif); font-weight: 600; letter-spacing: .06em; display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .chip span { font-size: 11px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
   .badge { width: 16px; height: 16px; }
 
-  /* Faixa rolando */
-  .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; padding: 20px 0; background: #0C0C0C; }
-  .marquee .track { display: inline-block; animation: roll 34s linear infinite; }
-  .marquee span { font-family: var(--serif); font-size: 18px; letter-spacing: .14em; padding: 0 26px; }
-  .marquee i { font-style: normal; color: var(--muted); }
+  /* Faixa inclinada com o nome */
+  .band { position: absolute; left: -6%; right: -6%; bottom: 54px; z-index: 3; transform: rotate(2deg); background: var(--chrome); color: #0B0B0B; overflow: hidden; white-space: nowrap; padding: 14px 0; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+  .band .track { display: inline-block; animation: roll 40s linear infinite; }
+  .band span { font-family: var(--serif); font-weight: 700; font-size: 20px; letter-spacing: .16em; text-transform: uppercase; padding: 0 22px; }
+  .band i { font-style: normal; color: rgba(0,0,0,.45); }
   @keyframes roll { to { transform: translateX(-50%); } }
 
   /* Caminhos em mosaico */
@@ -194,13 +202,17 @@
   .js .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .js .reveal { opacity: 1; transform: none; transition: none; }
-    .marquee .track { animation: none; }
+    .band .track { animation: none; }
   }
 
   @media (max-width: 920px) {
     .hero .wrap, .biz .wrap { grid-template-columns: 1fr; }
     .biz.flip .txt { order: 0; }
-    .portrait { max-width: 420px; width: 100%; margin: 0 auto; }
+    .hero { min-height: 0; }
+    .hero-txt { padding-bottom: 0; }
+    .figure { height: 520px; margin-top: 8px; }
+    .shape { width: 115%; max-width: 560px; }
+    .chip { bottom: 130px; left: max(0px, calc(50% - 240px)); }
     .tiles { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
@@ -208,7 +220,13 @@
     .logo b { font-size: 15px; }
     .top .btn { padding: 10px 14px; font-size: 10px; letter-spacing: .08em; white-space: nowrap; }
     .top .btn-ghost { display: none; }
-    .hero, .paths, .biz, .about, .final { padding: 80px 0; }
+    .paths, .biz, .about, .final { padding: 80px 0; }
+    .hero { padding-top: 48px; }
+    .figure { height: 440px; }
+    .shape { width: 112%; max-width: 440px; }
+    .chip { bottom: 110px; padding: 10px 12px; }
+    .band { bottom: 40px; padding: 11px 0; }
+    .band span { font-size: 16px; }
     .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
     .tile h3 { font-size: 15px; }
     .tile .in-tile { left: 14px; right: 14px; bottom: 14px; }
@@ -240,33 +258,34 @@
 
 <section class="hero">
   <div class="wrap">
-    <div>
-      <span class="kicker">Grupo A.T</span>
+    <div class="hero-txt">
+      <span class="kicker">Empresário · Grupo A.T</span>
       <h1>Conheça os <span class="chrome">negócios</span> do Celso Tenório</h1>
-      <p>Hospedagem, joias, revenda e genética de vaquejada. Escolha o que você procura e fale direto com cada negócio.</p>
+      <p>Escolha o que você procura e fale direto com cada negócio.</p>
+      <ul class="checks">
+        <li>Hospedagem na foz do Rio São Francisco</li>
+        <li>Joias Rommanel e revenda em Sergipe</li>
+        <li>Genética de vaquejada do Tenório Ranch</li>
+      </ul>
       <div class="btns">
         <a class="btn btn-chrome" href="#caminhos">Escolher meu caminho</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/celsotenorio/" target="_blank" rel="noopener">Seguir @celsotenorio</a>
       </div>
     </div>
-    <div class="portrait">
-      <img src="midia/celso-executivo.jpg" alt="Celso Tenório" onerror="this.onerror=null;this.src='celso.png'">
-      <div class="signature">
+    <div class="figure">
+      <svg class="shape" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="cromo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#C9CED4"/><stop offset=".5" stop-color="#7D838B"/><stop offset=".65" stop-color="#EEF0F2"/><stop offset="1" stop-color="#9BA1A9"/></linearGradient></defs>
+        <polygon points="50,7 94,90 6,90" fill="rgba(255,255,255,.04)" stroke="url(#cromo)" stroke-width="5.5" stroke-linejoin="round"/>
+      </svg>
+      <img class="person" src="midia/celso-recorte.webp" alt="Celso Tenório" onerror="this.onerror=null;this.src='midia/celso-executivo.jpg'">
+      <div class="chip">
         <b>Celso Tenório <svg class="badge" role="img" aria-label="Conta verificada"><use href="#verificado"/></svg></b>
-        <span>Empresário · @celsotenorio</span>
+        <span>@celsotenorio</span>
       </div>
     </div>
   </div>
+  <div class="band" aria-hidden="true"><div class="track"><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i></div></div>
 </section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Carapeba Pousada</span><i>✦</i><span>Rommanel Sergipe</span><i>✦</i><span>Tenório Ranch</span><i>✦</i><span>Grupo A.T</span><i>✦</i>
-    <span>Carapeba Pousada</span><i>✦</i><span>Rommanel Sergipe</span><i>✦</i><span>Tenório Ranch</span><i>✦</i><span>Grupo A.T</span><i>✦</i>
-    <span>Carapeba Pousada</span><i>✦</i><span>Rommanel Sergipe</span><i>✦</i><span>Tenório Ranch</span><i>✦</i><span>Grupo A.T</span><i>✦</i>
-    <span>Carapeba Pousada</span><i>✦</i><span>Rommanel Sergipe</span><i>✦</i><span>Tenório Ranch</span><i>✦</i><span>Grupo A.T</span><i>✦</i>
-  </div>
-</div>
 
 <section class="paths" id="caminhos">
   <div class="wrap">
