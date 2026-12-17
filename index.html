@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Celso Tenório | Negócios</title>
-<meta name="claude:search" content="Landing page de Celso Tenório em estilo de luxo escuro que guia o visitante entre quatro negócios: Carapeba Hotel e Pousada, Rommanel Sergipe para comprar joias, Rommanel Sergipe para virar revendedor ou revendedora, e Tenório Ranch para comprar genética de cavalos. Cada negócio usa as cores da própria marca, com elementos 3D, fotos e botões de contato. Títulos em serifa, botões metálicos e faixa de texto rolando.">
+<meta name="claude:search" content="Landing page de Celso Tenório em estilo de luxo escuro que guia o visitante entre quatro negócios: Carapeba Pousada e Restaurante, Rommanel Sergipe para comprar joias, Rommanel Sergipe para virar revendedor ou revendedora, e Tenório Ranch para comprar genética de cavalos. Cada negócio usa as cores da própria marca, com elementos 3D, fotos e botões de contato. Títulos em serifa e botões metálicos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
   .btn-ghost { border-color: currentColor; color: inherit; }
   .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
   .btn { overflow-wrap: anywhere; }
-  .hero .wrap > *, .biz .wrap > * { min-width: 0; }
+  .biz .wrap > * { min-width: 0; }
 
   /* Header */
   header.top { position: sticky; top: 0; z-index: 20; background: rgba(8,8,8,.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
@@ -57,35 +57,9 @@
   .top .actions { display: flex; gap: 8px; }
   .top .btn { padding: 11px 18px; font-size: 11px; }
 
-  /* Hero (pessoa recortada na frente da forma cromada, foto de fundo e faixa inclinada) */
-  .hero { position: relative; overflow: hidden; padding: 64px 0 0; min-height: clamp(640px, calc(100vh - 74px), 860px); display: flex;
-    background: linear-gradient(90deg, rgba(8,8,8,.96) 0%, rgba(8,8,8,.8) 38%, rgba(8,8,8,.3) 72%, rgba(8,8,8,.55) 100%),
-      linear-gradient(0deg, rgba(8,8,8,.95) 0%, transparent 40%), url("midia/hero-fundo.jpg") center / cover no-repeat, var(--bg); }
-  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; width: 100%; }
-  .hero-txt { align-self: center; padding-bottom: 150px; }
   .kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin-bottom: 26px; }
   .kicker::before { content: ""; width: 36px; height: 1px; background: currentColor; }
-  .hero p { margin-top: 22px; max-width: 500px; font-size: 18px; color: #B9BDC3; }
-  .checks { list-style: none; margin-top: 24px; display: grid; gap: 12px; }
-  .checks li { position: relative; padding-left: 32px; font-size: 16px; color: #E3E5E8; }
-  .checks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--chrome); }
-  .checks li::after { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-  .figure { position: relative; align-self: end; height: clamp(500px, calc(100vh - 140px), 760px); }
-  .figure::before { content: ""; position: absolute; left: 50%; bottom: 10%; width: 90%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(220,225,232,.28), transparent 65%); }
-  .hero h1 { font-size: clamp(34px, 4.3vw, 58px); }
-  .shape { position: absolute; left: 50%; bottom: 7%; width: 128%; max-width: 760px; transform: translateX(-50%); filter: drop-shadow(0 0 26px rgba(225,230,236,.35)); }
-  .person { position: absolute; left: 50%; bottom: 0; height: 93%; width: auto; max-width: none; transform: translateX(-50%); z-index: 1; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
-  .chip { position: absolute; left: 0; bottom: 170px; z-index: 2; padding: 12px 16px; border-radius: 14px; background: rgba(8,8,8,.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.14); }
-  .chip b { font-family: var(--serif); font-weight: 600; letter-spacing: .06em; display: flex; align-items: center; gap: 8px; font-size: 15px; }
-  .chip span { font-size: 11px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
-  .badge { width: 16px; height: 16px; }
-
-  /* Faixa inclinada com o nome */
-  .band { position: absolute; left: -6%; right: -6%; bottom: 54px; z-index: 3; transform: rotate(2deg); background: var(--chrome); color: #0B0B0B; overflow: hidden; white-space: nowrap; padding: 14px 0; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
-  .band .track { display: inline-block; animation: roll 40s linear infinite; }
-  .band span { font-family: var(--serif); font-weight: 700; font-size: 20px; letter-spacing: .16em; text-transform: uppercase; padding: 0 22px; }
-  .band i { font-style: normal; color: rgba(0,0,0,.45); }
-  @keyframes roll { to { transform: translateX(-50%); } }
+  .paths h1 { font-size: clamp(30px, 4vw, 50px); margin-bottom: 20px; }
 
   /* Caminhos em mosaico */
   .paths { padding: 110px 0; }
@@ -202,17 +176,11 @@
   .js .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .js .reveal { opacity: 1; transform: none; transition: none; }
-    .band .track { animation: none; }
   }
 
   @media (max-width: 920px) {
-    .hero .wrap, .biz .wrap { grid-template-columns: 1fr; }
+    .biz .wrap { grid-template-columns: 1fr; }
     .biz.flip .txt { order: 0; }
-    .hero { min-height: 0; }
-    .hero-txt { padding-bottom: 0; }
-    .figure { height: 520px; margin-top: 8px; }
-    .shape { width: 115%; max-width: 560px; }
-    .chip { bottom: 130px; left: max(0px, calc(50% - 240px)); }
     .tiles { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
@@ -221,12 +189,6 @@
     .top .btn { padding: 10px 14px; font-size: 10px; letter-spacing: .08em; white-space: nowrap; }
     .top .btn-ghost { display: none; }
     .paths, .biz, .about, .final { padding: 80px 0; }
-    .hero { padding-top: 48px; }
-    .figure { height: 440px; }
-    .shape { width: 112%; max-width: 440px; }
-    .chip { bottom: 110px; padding: 10px 12px; }
-    .band { bottom: 40px; padding: 11px 0; }
-    .band span { font-size: 16px; }
     .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
     .tile h3 { font-size: 15px; }
     .tile .in-tile { left: 14px; right: 14px; bottom: 14px; }
@@ -236,13 +198,6 @@
 </style>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="verificado" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="12" fill="#FFFFFF"/>
-    <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0B0B0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  </symbol>
-</svg>
 
 <header class="top">
   <div class="wrap">
@@ -256,49 +211,18 @@
 
 <main id="topo">
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-txt">
-      <span class="kicker">Empresário · Grupo A.T</span>
-      <h1>Conheça os <span class="chrome">negócios</span> do Celso Tenório</h1>
-      <p>Escolha o que você procura e fale direto com cada negócio.</p>
-      <ul class="checks">
-        <li>Hospedagem na foz do Rio São Francisco</li>
-        <li>Joias Rommanel e revenda em Sergipe</li>
-        <li>Genética de vaquejada do Tenório Ranch</li>
-      </ul>
-      <div class="btns">
-        <a class="btn btn-chrome" href="#caminhos">Escolher meu caminho</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/celsotenorio/" target="_blank" rel="noopener">Seguir @celsotenorio</a>
-      </div>
-    </div>
-    <div class="figure">
-      <svg class="shape" viewBox="0 0 100 100" aria-hidden="true">
-        <defs><linearGradient id="cromo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#C9CED4"/><stop offset=".5" stop-color="#7D838B"/><stop offset=".65" stop-color="#EEF0F2"/><stop offset="1" stop-color="#9BA1A9"/></linearGradient></defs>
-        <polygon points="50,7 94,90 6,90" fill="rgba(255,255,255,.04)" stroke="url(#cromo)" stroke-width="5.5" stroke-linejoin="round"/>
-      </svg>
-      <img class="person" src="midia/celso-recorte.webp" alt="Celso Tenório" onerror="this.onerror=null;this.src='midia/celso-executivo.jpg'">
-      <div class="chip">
-        <b>Celso Tenório <svg class="badge" role="img" aria-label="Conta verificada"><use href="#verificado"/></svg></b>
-        <span>@celsotenorio</span>
-      </div>
-    </div>
-  </div>
-  <div class="band" aria-hidden="true"><div class="track"><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i><span>Celso Tenório</span><i>✦</i></div></div>
-</section>
-
 <section class="paths" id="caminhos">
   <div class="wrap">
-    <div class="center reveal">
+    <div class="center">
       <span class="kicker">Quatro caminhos</span>
-      <h2>Escolha por onde começar</h2>
+      <h1>Escolha por onde começar</h1>
       <p class="sub">Cada negócio tem o seu atendimento. Toque no que você procura.</p>
     </div>
     <div class="tiles">
-      <a class="tile t1 reveal" href="#pousada"><img src="midia/carapeba-2.jpg" alt=""><div class="in-tile"><span class="n">01</span><h3>Viva a experiência Carapeba</h3><small>Hospedagem</small><span class="go">Conhecer</span></div></a>
-      <a class="tile t2 reveal" href="#joias"><img src="midia/joias-1.jpg" alt=""><div class="in-tile"><span class="n">02</span><h3>Compre uma joia Rommanel</h3><small>Joias</small><span class="go">Ver joias</span></div></a>
-      <a class="tile t3 reveal" href="#revenda"><img src="midia/revenda-1.jpg" alt=""><div class="in-tile"><span class="n">03</span><h3>Empreenda com Rommanel</h3><small>Revenda</small><span class="go">Quero revender</span></div></a>
-      <a class="tile t4 reveal" href="#ranch"><img src="midia/ranch-1.jpg" alt=""><div class="in-tile"><span class="n">04</span><h3>Compre a genética Tenório Ranch</h3><small>Genética</small><span class="go">Ver genética</span></div></a>
+      <a class="tile t1" href="#pousada"><img src="midia/carapeba-1.jpg" alt=""><div class="in-tile"><span class="n">01</span><h3>Viva a experiência Carapeba</h3><small>Hospedagem</small><span class="go">Conhecer</span></div></a>
+      <a class="tile t2" href="#joias"><img src="midia/joias-1.jpg" alt=""><div class="in-tile"><span class="n">02</span><h3>Compre uma joia Rommanel</h3><small>Joias</small><span class="go">Ver joias</span></div></a>
+      <a class="tile t3" href="#revenda"><img src="midia/revenda-1.jpg" alt=""><div class="in-tile"><span class="n">03</span><h3>Empreenda com Rommanel</h3><small>Revenda</small><span class="go">Quero revender</span></div></a>
+      <a class="tile t4" href="#ranch"><img src="midia/ranch-2.jpg" alt=""><div class="in-tile"><span class="n">04</span><h3>Compre a genética Tenório Ranch</h3><small>Genética</small><span class="go">Ver genética</span></div></a>
     </div>
   </div>
 </section>
@@ -309,21 +233,22 @@
     <div class="txt reveal">
       <span class="eyebrow">01 · Hospedagem</span>
       <h2>Viva a experiência Carapeba</h2>
-      <p>Carapeba Hotel e Pousada: pousada e restaurante na foz do Rio São Francisco, em Brejo Grande (SE). Veja a estrutura em fotos e fale com a equipe para reservar.</p>
+      <p>Carapeba Pousada e Restaurante, na foz do Rio São Francisco, em Brejo Grande (SE). Veja a estrutura no site da pousada e fale com a equipe para reservar.</p>
       <ul>
         <li>Reconhecida duas vezes com o Selo Ouro do SEBRAE/SEA</li>
         <li>Passeios e o que fazer em Brejo Grande</li>
         <li>Reserva combinada direto com a equipe</li>
       </ul>
       <div class="btns">
-        <a class="btn btn-main" href="https://ig.me/m/carapebapousada" target="_blank" rel="noopener">Reservar pelo Instagram</a>
+        <a class="btn btn-main" href="https://www.pousadacarapeba.com.br" target="_blank" rel="noopener">Visitar o site da pousada</a>
+        <a class="btn btn-ghost" href="https://ig.me/m/carapebapousada" target="_blank" rel="noopener">Reservar pelo Instagram</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/carapebapousada/" target="_blank" rel="noopener">Ver @carapebapousada</a>
       </div>
     </div>
     <div class="media reveal">
       <div class="slot el"><img src="midia/3d-carapeba.jpg" alt="" onerror="this.remove()"></div>
-      <div class="slot"><img src="midia/carapeba-1.jpg" alt="Farol na foz do Rio São Francisco" onerror="this.remove()"></div>
-      <div class="slot"><img src="midia/carapeba-2.jpg" alt="Fachada da Carapeba Pousada" onerror="this.remove()"></div>
+      <div class="slot"><img src="midia/carapeba-1.jpg" alt="Vista aérea da Pousada Carapeba às margens do Rio São Francisco" onerror="this.remove()"></div>
+      <div class="slot"><img src="midia/carapeba-2.jpg" alt="Suíte da Pousada Carapeba com vista para o rio" onerror="this.remove()"></div>
     </div>
   </div>
 </section>
@@ -404,8 +329,8 @@
     </div>
     <div class="media reveal">
       <div class="slot el"><img src="midia/3d-ranch.jpg" alt="" onerror="this.remove()"></div>
-      <div class="slot"><img src="midia/ranch-1.jpg" alt="Celso Tenório no Tenório Ranch" onerror="this.remove()"></div>
-      <div class="slot"><img src="midia/ranch-2.jpg" alt="Cavalo do Tenório Ranch" onerror="this.remove()"></div>
+      <div class="slot"><img src="midia/ranch-1.jpg" alt="Patch Gunnit, garanhão de vaquejada do Tenório Ranch" style="object-position: 22% 50%" onerror="this.remove()"></div>
+      <div class="slot"><img src="midia/ranch-2.jpg" alt="Patch Gunnit de perfil" onerror="this.remove()"></div>
     </div>
   </div>
 </section>
